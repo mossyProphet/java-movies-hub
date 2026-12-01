@@ -1,15 +1,14 @@
 package ru.practicum.moviehub.store;
-import ru.practicum.moviehub.model.Movie;
 import java.util.ArrayList;
 
 public class MoviesStore {
-    private final ArrayList<Movie> listOfMovies = new ArrayList<>();
+    private final ArrayList<ru.practicum.moviehub.model.Movie> listOfMovies = new ArrayList<>();
 
-    public ArrayList<Movie> getAll() {
+    public ArrayList<ru.practicum.moviehub.model.Movie> getAll() {
         return new ArrayList<>(listOfMovies);
     }
 
-    public void add(Movie movie) {
+    public void add(ru.practicum.moviehub.model.Movie movie) {
         listOfMovies.add(movie);
     }
 }
