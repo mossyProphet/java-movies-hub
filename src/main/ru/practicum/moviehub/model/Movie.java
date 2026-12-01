@@ -4,7 +4,7 @@ public class Movie {
     private int id;
     private String title;
     private int year;
-    // геттеры, сеттеры, конструкторы
+
     public int getId() {
         return id;
     }
@@ -29,7 +29,7 @@ public class Movie {
         this.year = year;
     }
 
-    public Movie(int id, String title, int year){
+    public Movie(int id, String title, int year) {
         this.setId(id);
         this.setTitle(title);
         this.setYear(year);
