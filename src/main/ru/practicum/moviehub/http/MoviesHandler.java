@@ -127,12 +127,14 @@ public class MoviesHandler extends BaseHttpHandler {
         switch (ex.getRequestMethod().toUpperCase()) {
             case "GET" -> {
                 Integer id = parseId(idPart);
-                if (id == null) { sendError(ex, 400, "Invalid id"); return; }
+                if (id == null) {
+                    sendError(ex, 400, "Invalid id"); return; }
                 handleGetItem(ex, id);
             }
             case "DELETE" -> {
                 Integer id = parseId(idPart);
-                if (id == null) { sendError(ex, 400, "Invalid id"); return; }
+                if (id == null) {
+                    sendError(ex, 400, "Invalid id"); return; }
                 handleDeleteItem(ex, id);
             }
             default -> sendError(ex, 405, "Method not allowed");
