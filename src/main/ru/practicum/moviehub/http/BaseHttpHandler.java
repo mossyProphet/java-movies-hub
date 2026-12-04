@@ -12,21 +12,19 @@ abstract class BaseHttpHandler implements HttpHandler {
 
     protected void sendJson(HttpExchange ex, int status, String json) throws IOException {
         byte[] bytes = json.getBytes(StandardCharsets.UTF_8);
-
         ex.getResponseHeaders().set("Content-Type", CT_JSON);
-        ex.sendResponseHeaders(status, bytes.length);
 
+        if (status == 204 || status == 304) {
+            // для 204/304 тело не отправляется — длина игнорируется
+            ex.sendResponseHeaders(status, -1);
+            ex.close();
+            return;
+        }
+
+        ex.sendResponseHeaders(status, bytes.length);
         try (OutputStream os = ex.getResponseBody()) {
             os.write(bytes);
         }
-
-        ex.close();
-    }
-
-    protected void sendNoContent(HttpExchange ex) throws IOException {
-        ex.getResponseHeaders().set("Content-Type", CT_JSON);
-        ex.sendResponseHeaders(204, -1);
         ex.close();
     }
 }
-

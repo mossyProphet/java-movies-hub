@@ -1,11 +1,11 @@
 package ru.practicum.moviehub.http;
 
 import com.sun.net.httpserver.HttpServer;
-import ru.practicum.moviehub.model.Movie;
 import ru.practicum.moviehub.store.MoviesStore;
 
 import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.util.Map;
 
 public class MoviesServer {
     private final HttpServer server;
@@ -18,7 +18,6 @@ public class MoviesServer {
             this.port = server.getAddress().getPort();
 
             this.store = new MoviesStore();
-            store.add(new Movie(1, "Интерстеллар", 2014)); // чтобы ответ был не []
 
             server.createContext("/movies", new MoviesHandler(store));
         } catch (IOException e) {
@@ -38,5 +37,9 @@ public class MoviesServer {
     public void stop() {
         server.stop(0);
         System.out.println("Сервер остановлен");
+    }
+
+    public MoviesStore getStore() {
+        return store;
     }
 }
